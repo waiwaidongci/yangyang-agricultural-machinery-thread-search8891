@@ -1,0 +1,193 @@
+@base = http://127.0.0.1:19902
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-thread-drawings
+Content-Type: application/json
+
+{
+  "edition": "intake-one",
+  "source": "Fen agricultural workshop surviving drawing envelope",
+  "entries": [
+    {
+      "id": "seed-drill-spindle",
+      "revision": 1,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18",
+      "pitch": "1.5",
+      "starts": 2,
+      "lead": "1.5",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 12-B"
+    },
+    {
+      "id": "separator-spindle",
+      "revision": 1,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "16",
+      "pitch": "1.5",
+      "starts": 1,
+      "lead": "1.5",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 8-A"
+    },
+    {
+      "id": "bad-pitch",
+      "revision": 1,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18",
+      "pitch": "0",
+      "starts": 2,
+      "lead": "1.5",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 12-B"
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/source-rejections
+Content-Type: application/json
+
+{
+  "edition": "intake-one"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/publish-thread-index
+Content-Type: application/json
+
+{
+  "edition": "intake-one",
+  "expected_generation": 0
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/interpret-thread-specification
+Content-Type: application/json
+
+{
+  "scope": "drill-repair",
+  "system": "metric",
+  "hand": "right",
+  "diameter": "18.01",
+  "pitch": "1.50"
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/check-thread-lead-residuals
+Content-Type: application/json
+
+{
+  "scope": "drill-repair"
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/record-thread-interpretation
+Content-Type: application/json
+
+{
+  "trace": "desk-reference",
+  "query": {
+    "scope": "drill-repair",
+    "system": "metric",
+    "hand": "right",
+    "diameter": "18.01",
+    "pitch": "1.50"
+  }
+}
+
+###
+
+# 7. Expected HTTP 200
+POST {{base}}/v1/actions/open-repair-case
+Content-Type: application/json
+
+{
+  "case": "source-correction",
+  "owner": "records-editor",
+  "report": 1,
+  "note": "Review the reported evidence window against the source document"
+}
+
+###
+
+# 8. Expected HTTP 409
+POST {{base}}/v1/actions/resolve-repair-case
+Content-Type: application/json
+
+{
+  "case": "source-correction",
+  "report": 1,
+  "resolution": "Awaiting update"
+}
+
+###
+
+# 9. Expected HTTP 200
+POST {{base}}/v1/actions/stage-thread-drawings
+Content-Type: application/json
+
+{
+  "edition": "intake-two",
+  "source": "Fen agricultural workshop surviving drawing envelope correction",
+  "entries": [
+    {
+      "id": "seed-drill-spindle",
+      "revision": 2,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18",
+      "pitch": "1.5",
+      "starts": 2,
+      "lead": "3.0",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 12-B"
+    }
+  ]
+}
+
+###
+
+# 10. Expected HTTP 200
+POST {{base}}/v1/actions/publish-thread-index
+Content-Type: application/json
+
+{
+  "edition": "intake-two",
+  "expected_generation": 1
+}
+
+###
+
+# 11. Expected HTTP 200
+POST {{base}}/v1/actions/check-thread-lead-residuals
+Content-Type: application/json
+
+{
+  "scope": "drill-repair"
+}

@@ -1,0 +1,45 @@
+{
+  "edition": "intake-one",
+  "source": "Fen agricultural workshop surviving drawing envelope",
+  "entries": [
+    {
+      "id": "seed-drill-spindle",
+      "revision": 1,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18",
+      "pitch": "1.5",
+      "starts": 2,
+      "lead": "1.5",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 12-B"
+    },
+    {
+      "id": "separator-spindle",
+      "revision": 1,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "16",
+      "pitch": "1.5",
+      "starts": 1,
+      "lead": "1.5",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 8-A"
+    },
+    {
+      "id": "bad-pitch",
+      "revision": 1,
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18",
+      "pitch": "0",
+      "starts": 2,
+      "lead": "1.5",
+      "tolerance": "0.03",
+      "drawing": "Fen drill drawing 12-B"
+    }
+  ]
+}

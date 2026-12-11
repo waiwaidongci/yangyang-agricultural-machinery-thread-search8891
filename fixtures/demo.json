@@ -1,0 +1,235 @@
+[
+  {
+    "action": "stage-thread-drawings",
+    "data": {
+      "edition": "intake-one",
+      "source": "Fen agricultural workshop surviving drawing envelope",
+      "entries": [
+        {
+          "id": "seed-drill-spindle",
+          "revision": 1,
+          "scope": "drill-repair",
+          "system": "metric",
+          "hand": "right",
+          "diameter": "18",
+          "pitch": "1.5",
+          "starts": 2,
+          "lead": "1.5",
+          "tolerance": "0.03",
+          "drawing": "Fen drill drawing 12-B"
+        },
+        {
+          "id": "separator-spindle",
+          "revision": 1,
+          "scope": "drill-repair",
+          "system": "metric",
+          "hand": "right",
+          "diameter": "16",
+          "pitch": "1.5",
+          "starts": 1,
+          "lead": "1.5",
+          "tolerance": "0.03",
+          "drawing": "Fen drill drawing 8-A"
+        },
+        {
+          "id": "bad-pitch",
+          "revision": 1,
+          "scope": "drill-repair",
+          "system": "metric",
+          "hand": "right",
+          "diameter": "18",
+          "pitch": "0",
+          "starts": 2,
+          "lead": "1.5",
+          "tolerance": "0.03",
+          "drawing": "Fen drill drawing 12-B"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "source-rejections",
+    "data": {
+      "edition": "intake-one"
+    },
+    "expect": {
+      "rejected": 1
+    }
+  },
+  {
+    "action": "publish-thread-index",
+    "data": {
+      "edition": "intake-one",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1,
+      "applied": 2
+    }
+  },
+  {
+    "action": "interpret-thread-specification",
+    "data": {
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18.01",
+      "pitch": "1.50"
+    },
+    "expect": {
+      "outcome": "drawing_measurements_inconsistent",
+      "scope": "drill-repair",
+      "generation": 1
+    }
+  },
+  {
+    "action": "check-thread-lead-residuals",
+    "data": {
+      "scope": "drill-repair"
+    },
+    "expect": {
+      "status": "degraded",
+      "violations": 1,
+      "generation": 1
+    }
+  },
+  {
+    "action": "record-thread-interpretation",
+    "data": {
+      "trace": "desk-reference",
+      "query": {
+        "scope": "drill-repair",
+        "system": "metric",
+        "hand": "right",
+        "diameter": "18.01",
+        "pitch": "1.50"
+      }
+    },
+    "expect": {
+      "outcome": "drawing_measurements_inconsistent"
+    }
+  },
+  {
+    "action": "open-repair-case",
+    "data": {
+      "case": "source-correction",
+      "owner": "records-editor",
+      "report": 1,
+      "note": "Review the reported evidence window against the source document"
+    },
+    "expect": {
+      "created": true
+    }
+  },
+  {
+    "action": "resolve-repair-case",
+    "data": {
+      "case": "source-correction",
+      "report": 1,
+      "resolution": "Awaiting update"
+    },
+    "error": 409
+  },
+  {
+    "action": "stage-thread-drawings",
+    "data": {
+      "edition": "intake-two",
+      "source": "Fen agricultural workshop surviving drawing envelope correction",
+      "entries": [
+        {
+          "id": "seed-drill-spindle",
+          "revision": 2,
+          "scope": "drill-repair",
+          "system": "metric",
+          "hand": "right",
+          "diameter": "18",
+          "pitch": "1.5",
+          "starts": 2,
+          "lead": "3.0",
+          "tolerance": "0.03",
+          "drawing": "Fen drill drawing 12-B"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "publish-thread-index",
+    "data": {
+      "edition": "intake-two",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2,
+      "applied": 1
+    }
+  },
+  {
+    "action": "check-thread-lead-residuals",
+    "data": {
+      "scope": "drill-repair"
+    },
+    "expect": {
+      "status": "clear",
+      "violations": 0,
+      "generation": 2
+    }
+  },
+  {
+    "action": "interpret-thread-specification",
+    "data": {
+      "scope": "drill-repair",
+      "system": "metric",
+      "hand": "right",
+      "diameter": "18.01",
+      "pitch": "1.50"
+    },
+    "expect": {
+      "outcome": "specification_matched",
+      "scope": "drill-repair",
+      "generation": 2
+    }
+  },
+  {
+    "action": "replay-reading-trace",
+    "data": {
+      "trace": "desk-reference"
+    },
+    "expect": {
+      "changed": true,
+      "outcome": "specification_matched"
+    }
+  },
+  {
+    "action": "resolve-repair-case",
+    "data": {
+      "case": "source-correction",
+      "report": 2,
+      "resolution": "Corrected source projected and checked"
+    },
+    "expect": {
+      "status": "resolved",
+      "report": 2
+    }
+  },
+  {
+    "action": "review-reading-trace",
+    "data": {
+      "trace": "desk-reference",
+      "expected_generation": 2,
+      "examiner": "records-editor",
+      "note": "The corrected evidence matches the source office",
+      "report": 2
+    },
+    "expect": {
+      "review_sequence": 1
+    }
+  }
+]
