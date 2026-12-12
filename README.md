@@ -46,6 +46,7 @@ service/             业务服务包
     locator.py         Serve contextual lookups and preserve the evidence seen by reading-room operators.
     projection.py      Fold deliveries into versioned source indexes with per-entity revision fences.
     semantics.py       Match thread form candidates using measured pitch, starts, lead and diameter.
+    feed.py            Plan two-leadscrew seed-metering plate feed orders with exact seam travel.
     verify.py          Compute coverage checks from the durable read model and compare successive reports.
     workflow.py        Expose publication, integrity checking, and contextual reading-room actions.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试

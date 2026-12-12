@@ -191,3 +191,163 @@ Content-Type: application/json
 {
   "scope": "drill-repair"
 }
+
+###
+
+# 12. Expected HTTP 200 — seed-plate feed order (lead = pitch x starts; 24 holes; seam exact)
+POST {base}/v1/actions/plan-seed-plate-feed
+Content-Type: application/json
+
+{
+  "plate": "sample-plate",
+  "machine": {
+    "length_unit": "mm",
+    "slow_screw": {
+      "pitch": "2",
+      "starts": 1,
+      "pitch_unit": "mm"
+    },
+    "fast_screw": {
+      "pitch": "1",
+      "starts": 3,
+      "pitch_unit": "mm"
+    },
+    "fast_marked_lead": "3.01"
+  },
+  "work_ticket": {
+    "length_unit": "mm",
+    "seam": "48",
+    "holes": [
+      {
+        "target": "2",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "4",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "6",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "8",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "10",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "12",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "14",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "16",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "18",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "20",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "22",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "24",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "26",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "28",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "30",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "32",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "34",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "36",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "38",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "40",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "42",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "44",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "46",
+        "tolerance": "0.2"
+      },
+      {
+        "target": "47.9",
+        "tolerance": "0.1"
+      }
+    ]
+  }
+}
+
+###
+
+# 13. Expected HTTP 200 — record the first two measured, drilled holes
+POST {base}/v1/actions/record-drilled-holes
+Content-Type: application/json
+
+{
+  "plate": "sample-plate",
+  "drilled": [
+    {"hole": 1, "gear": "slow", "measured_mm": "2"},
+    {"hole": 2, "gear": "slow", "measured_mm": "4"}
+  ]
+}
+
+###
+
+# 14. Expected HTTP 200 — continue from the last drilled hole and its gear
+POST {base}/v1/actions/continue-seed-plate-feed
+Content-Type: application/json
+
+{
+  "plate": "sample-plate"
+}
+
+###
+
+# 15. Expected HTTP 200 — read the order back by plate number
+POST {base}/v1/actions/read-seed-plate-feed
+Content-Type: application/json
+
+{
+  "plate": "sample-plate"
+}
